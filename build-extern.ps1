@@ -44,7 +44,8 @@ if ($msvc)
     $path = $msvc.installationPath
     $version = [Version]$msvc.installationVersion
 
-    if (($version.Major -eq 17) -or ($version.Major -eq 16) `
+    if (($version.Major -eq 18) -or ($version.Major -eq 17) `
+                                -or ($version.Major -eq 16) `
                                 -or ($version.Major -eq 15))
     {
         $global:msvc = Join-Path -Path $msvc.installationPath `
@@ -62,12 +63,12 @@ if ($msvc)
     }
     else
     {
-        throw 'Microsoft Visual Studio 2013 or above required.'
+        throw "Unsupported Microsoft Visual Studio version: $version"
     }
 }
 else
 {
-    throw 'Failed to find Microsoft Visual Studio.'
+    throw 'Failed to find Microsoft Visual Studio'
 }
 
 # Put MSVC compiler in the search path.
