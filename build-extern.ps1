@@ -106,5 +106,8 @@ Set-Location -Path '.extern/build'
 
 # Run Cmake and perform the build.
 & "$cmake" "-G" "`"Ninja`"" "-DCMAKE_INSTALL_PREFIX=../install" "../../cmake/extern"
+if ($LASTEXITCODE -ne 0) { throw "CMake configure failed: $LASTEXITCODE" }
+
 & "$cmake" "--build" "."
+if ($LASTEXITCODE -ne 0) { throw "CMake build failed: $LASTEXITCODE" }
 popd
