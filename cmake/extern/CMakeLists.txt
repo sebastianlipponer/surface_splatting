@@ -78,8 +78,8 @@ DownloadProject(libsdl
 )
 
 DownloadProject(glew
-    URL     "https://downloads.sourceforge.net/project/glew/glew/2.1.0/glew-2.1.0.zip"
-    URL_MD5 "dff2939fd404d054c1036cc0409d19f1"
+    URL     "https://github.com/nigels-com/glew/releases/download/glew-2.3.1/glew-2.3.1.zip"
+    URL_MD5 "b3cfe0ea0747e523daf15d39462e53c0"
     PATCH_COMMAND ${CMAKE_COMMAND} -P
         "${CMAKE_CURRENT_SOURCE_DIR}/glew/patch.cmake"
 )
@@ -118,7 +118,8 @@ foreach(_build_type IN ITEMS Debug Release)
 
     BuildProject(glew
         BUILD_TYPE ${_build_type}
-        SOURCE_SUBDIR "build/cmake")
+        SOURCE_SUBDIR "build/cmake"
+        CMAKE_CACHE_ARGS "-DBUILD_SHARED_LIBS:BOOL=OFF")
 
     BuildProject(imgui
         BUILD_TYPE ${_build_type}
