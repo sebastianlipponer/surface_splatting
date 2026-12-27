@@ -1,8 +1,10 @@
 #!/bin/bash
 
+set -euo pipefail
+
 SCRIPT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" > /dev/null && pwd)"
 
-pushd $SCRIPT_ROOT
+pushd "$SCRIPT_ROOT"
 mkdir -p .extern/build
 cd .extern/build
 
