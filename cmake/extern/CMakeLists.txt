@@ -96,7 +96,7 @@ DownloadProject(imgui
 
 DownloadProject(eigen
     URL     "https://gitlab.com/libeigen/eigen/-/archive/3.4.0/eigen-3.4.0.zip"
-    URL_MD5 "994092410ba29875184f7725e0371596"
+    URL_MD5 "a83cb9a2cbba2dd52c137ac62d33d847"
 )
 
 DownloadProject(glviz
